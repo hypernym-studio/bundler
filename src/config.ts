@@ -1,4 +1,4 @@
-import type { Options } from '@/types/options'
+import type { BundlerConfig } from '#types/options'
 
 /**
  * List of global default patterns for external module identifiers.
@@ -47,6 +47,6 @@ export const externals: RegExp[] = [
  *
  * @see [Repository](https://github.com/hypernym-studio/bundler)
  */
-export function defineConfig(options: Options): Options {
-  return options
+export function defineConfig(config: BundlerConfig): BundlerConfig {
+  return config
 }

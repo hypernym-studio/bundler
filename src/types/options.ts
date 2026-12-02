@@ -1,8 +1,8 @@
-import type { EntryOptions } from './entries'
-import type { HooksOptions } from './hooks'
+import type { EntryOptions } from './entries.ts'
+import type { HooksOptions } from './hooks.ts'
 import type { OutputOptions } from 'rolldown'
 
-export interface Options {
+export interface BundlerConfig {
   /**
    * Specifies the bundle's entry points.
    *
@@ -131,9 +131,9 @@ export interface Options {
    * })
    * ```
    *
-   * @default undefined
+   * @default true
    */
-  tsconfig?: string
+  tsconfig?: string | boolean
   /**
    * Specifies which comments are preserved in the output.
    *

@@ -1,6 +1,6 @@
-import type { Options } from './options'
+import type { BundlerConfig } from './options.ts'
 
 export interface ConfigLoader {
-  options: Options
+  options: BundlerConfig
   path: string
 }

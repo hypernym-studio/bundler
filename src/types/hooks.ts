@@ -1,5 +1,5 @@
-import type { Options } from './options'
-import type { BuildEntryStats, BuildStats, BuildEntryOptions } from './build'
+import type { BundlerConfig } from './options.ts'
+import type { BuildEntryStats, BuildStats, BuildEntryOptions } from './build.ts'
 
 export interface HooksOptions {
   /**
@@ -10,7 +10,7 @@ export interface HooksOptions {
    * ```ts
    * export default defineConfig({
    *   hooks: {
-   *     'bundle:start': async (options) => {
+   *     'bundle:start': async (config) => {
    *       // ...
    *     }
    *   }
@@ -19,7 +19,7 @@ export interface HooksOptions {
    *
    * @default undefined
    */
-  'bundle:start'?: (options: Options) => void | Promise<void>
+  'bundle:start'?: (config: BundlerConfig) => void | Promise<void>
   /**
    * Called at the beginning of building.
    *
@@ -28,7 +28,7 @@ export interface HooksOptions {
    * ```ts
    * export default defineConfig({
    *   hooks: {
-   *     'build:start': async (options, stats) => {
+   *     'build:start': async (config, stats) => {
    *       // ...
    *     }
    *   }
@@ -37,7 +37,10 @@ export interface HooksOptions {
    *
    * @default undefined
    */
-  'build:start'?: (options: Options, stats: BuildStats) => void | Promise<void>
+  'build:start'?: (
+    options: BundlerConfig,
+    stats: BuildStats,
+  ) => void | Promise<void>
   /**
    * Called on each entry just before the build process.
    *
@@ -90,7 +93,7 @@ export interface HooksOptions {
    * ```ts
    * export default defineConfig({
    *   hooks: {
-   *     'build:end': async (options, stats) => {
+   *     'build:end': async (config, stats) => {
    *       // ...
    *     }
    *   }
@@ -99,7 +102,10 @@ export interface HooksOptions {
    *
    * @default undefined
    */
-  'build:end'?: (options: Options, stats: BuildStats) => void | Promise<void>
+  'build:end'?: (
+    options: BundlerConfig,
+    stats: BuildStats,
+  ) => void | Promise<void>
   /**
    * Called right after bundling is complete.
    *
@@ -108,7 +114,7 @@ export interface HooksOptions {
    * ```ts
    * export default defineConfig({
    *   hooks: {
-   *     'bundle:end': async (options) => {
+   *     'bundle:end': async (config) => {
    *       // ...
    *     }
    *   }
@@ -117,5 +123,5 @@ export interface HooksOptions {
    *
    * @default undefined
    */
-  'bundle:end'?: (options: Options) => void | Promise<void>
+  'bundle:end'?: (config: BundlerConfig) => void | Promise<void>
 }
