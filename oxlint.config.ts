@@ -1,3 +1,9 @@
-import { defineConfig, defaultConfig } from '@hypernym/oxlint-config'
+import {
+  defineConfig,
+  defaultConfig,
+  type OxlintConfig,
+} from '@hypernym/oxlint-config'
 
-export default defineConfig(defaultConfig)
+const config: OxlintConfig = defineConfig(defaultConfig)
+
+export { config as default }
