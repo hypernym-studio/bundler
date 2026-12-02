@@ -117,10 +117,8 @@ Default transformation behavior for all `chunk` entries:
 
 - `./srcDir/file.js` → `./outDir/file.js`
 - `./srcDir/file.mjs` → `./outDir/file.js`
-- `./srcDir/file.cjs` → `./outDir/file.cjs`
 - `./srcDir/file.ts` → `./outDir/file.js`
 - `./srcDir/file.mts` → `./outDir/file.js`
-- `./srcDir/file.cts` → `./outDir/file.cjs`
 
 ### Declarations
 
@@ -364,7 +362,7 @@ List of lifecycle hooks that are called at various phases:
 
 ### bundle:start
 
-- Type: `(options: Options) => void | Promise<void> | undefined`
+- Type: `(config: BundlerConfig) => void | Promise<void> | undefined`
 - Default: `undefined`
 
 Called at the beginning of bundling.
@@ -376,7 +374,7 @@ import { defineConfig } from '@hypernym/bundler'
 
 export default defineConfig({
   hooks: {
-    'bundle:start': async (options) => {
+    'bundle:start': async (config) => {
       // ...
     },
   },
@@ -385,7 +383,7 @@ export default defineConfig({
 
 ### build:start
 
-- Type: `(options: Options, stats: BuildStats) => void | Promise<void> | undefined`
+- Type: `(config: BundlerConfig, stats: BuildStats) => void | Promise<void> | undefined`
 - Default: `undefined`
 
 Called at the beginning of building.
@@ -397,7 +395,7 @@ import { defineConfig } from '@hypernym/bundler'
 
 export default defineConfig({
   hooks: {
-    'build:start': async (options, stats) => {
+    'build:start': async (config, stats) => {
       // ...
     },
   },
@@ -451,7 +449,7 @@ export default defineConfig({
 
 ### build:end
 
-- Type: `(options: Options, stats: BuildStats) => void | Promise<void> | undefined`
+- Type: `(config: BundlerConfig, stats: BuildStats) => void | Promise<void> | undefined`
 - Default: `undefined`
 
 Called right after building is complete.
@@ -463,7 +461,7 @@ import { defineConfig } from '@hypernym/bundler'
 
 export default defineConfig({
   hooks: {
-    'build:end': async (options, stats) => {
+    'build:end': async (config, stats) => {
       // ...
     },
   },
@@ -472,7 +470,7 @@ export default defineConfig({
 
 ### bundle:end
 
-- Type: `(options: Options) => void | Promise<void> | undefined`
+- Type: `(config: BundlerConfig) => void | Promise<void> | undefined`
 - Default: `undefined`
 
 Called right after bundling is complete.
@@ -484,7 +482,7 @@ import { defineConfig } from '@hypernym/bundler'
 
 export default defineConfig({
   hooks: {
-    'bundle:end': async (options) => {
+    'bundle:end': async (config) => {
       // ...
     },
   },
@@ -529,7 +527,7 @@ import {
 
 ### build
 
-- Type: `function build(options: Options): Promise<BuildStats>`
+- Type: `function build(config: BundlerConfig): Promise<BuildStats>`
 
 ```ts
 import { build } from '@hypernym/bundler'
@@ -582,6 +580,8 @@ npx hyperbundler --tsconfig tsconfig.json
 
 ## License
 
-Developed in 🇭🇷 Croatia, © Hypernym Studio.
+Developed in 🇭🇷 Croatia.
 
-Released under the [MIT](LICENSE.txt) license.
+Copyright © Ivo Dolenc.
+
+Licensed under the [MIT](LICENSE.txt) License.
