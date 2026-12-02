@@ -1,9 +1,6 @@
 {
   "extends": "@hypernym/tsconfig",
   "compilerOptions": {
-    "paths": {
-      "@": ["./src"],
-      "@/*": ["./src/*"]
-    }
+    "types": ["node"]
   }
 }
