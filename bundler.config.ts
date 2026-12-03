@@ -1,8 +1,9 @@
-import { defineConfig, externals } from '@/config'
-import { replacePlugin } from '@/plugins'
-import { version } from './package.json'
+import { defineConfig, externals } from './src/config.ts'
+import { replacePlugin } from './src/plugins/index.ts'
+import pkg from './package.json' with { type: 'json' }
+import type { BundlerConfig } from '#types/options'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     {
       input: './src/bin/build.ts',
@@ -25,7 +26,9 @@ export default defineConfig({
       input: './src/bin/index.ts',
       externals: [...externals, './build'],
       paths: [{ find: './build', replacement: '../build/index.js' }],
-      plugins: [replacePlugin({ __version: version })],
+      plugins: [replacePlugin({ __version: pkg.version })],
     },
   ],
 })
+
+export { config as default }
