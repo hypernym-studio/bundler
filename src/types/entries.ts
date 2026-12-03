@@ -7,7 +7,7 @@ import type {
   LogOrStringHandler,
 } from 'rolldown'
 import type { Options as DtsOptions } from 'rolldown-plugin-dts'
-import type { BuildLogs } from './build'
+import type { BuildLogs } from './build.ts'
 
 export interface EntryBase {
   /**

@@ -6,7 +6,7 @@ export function getOutputPath(
   const src = input.startsWith('./') ? input.slice(2) : input
 
   let output = src.includes('/')
-    ? src.replace(src.split('/')[0], outDir)
+    ? src.replace(src.split('/')[0]!, outDir)
     : `${outDir}/${src}`
 
   if (extension !== 'original') {

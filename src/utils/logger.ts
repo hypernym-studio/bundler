@@ -1,6 +1,6 @@
 import process from 'node:process'
 import { dim } from '@hypernym/colors'
-import { name } from '@/bin/meta'
+import { name } from '#bin/meta'
 
 const cl = console.log
 const separator = `|`

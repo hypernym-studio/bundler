@@ -5,4 +5,4 @@ export interface OutputPathsEntry {
     | ((path: string, match: RegExpExecArray | null) => string)
 }
 
-export * from './'
+export * from './index.ts'

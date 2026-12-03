@@ -1,5 +1,5 @@
 import type { LogLevel, RollupLog } from 'rolldown'
-import type { EntryBase, EntryChunk, EntryDts } from './entries'
+import type { EntryBase, EntryChunk, EntryDts } from './entries.ts'
 
 export interface BuildLogs {
   level: LogLevel
@@ -69,4 +69,4 @@ export interface BuildEntryOptions
   output?: string
 }
 
-export * from '@/bin/build'
+export * from '#/bin/build'

@@ -1,5 +1,5 @@
 import { isString } from '@hypernym/utils'
-import { OutputPathsEntry } from './types'
+import type { OutputPathsEntry } from './types.ts'
 import type { Plugin } from 'rolldown'
 
 export function outputPaths(entries: OutputPathsEntry[]): Plugin {
