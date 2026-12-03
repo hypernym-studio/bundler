@@ -3,23 +3,14 @@ import { resolve, isAbsolute } from 'node:path'
 import { exists, write, read } from '@hypernym/utils/fs'
 import { cyan } from '@hypernym/colors'
 import { build } from 'rolldown'
-import { externals } from '@/config'
-import { logger, error } from '@/utils'
-import type { ConfigLoader, Options } from '@/types'
-import type { Args } from '@/types/args'
-
-export async function getTSConfigPath(
-  cwd: string,
-  filePath = 'tsconfig.json',
-): Promise<string | undefined> {
-  const tsconfigPath = resolve(cwd, filePath)
-  const tsconfigFile = await exists(tsconfigPath)
-  if (tsconfigFile) return tsconfigPath
-}
+import { externals } from '#config'
+import { logger, error } from '#utils'
+import type { ConfigLoader, BundlerConfig } from '#types'
+import type { Args } from '#types/args'
 
 export async function loadConfig(
   filePath: string,
-  defaults: Options,
+  defaults: BundlerConfig,
 ): Promise<ConfigLoader> {
   const cwd = defaults.cwd!
 
@@ -27,15 +18,15 @@ export async function loadConfig(
     input: resolve(cwd, filePath),
     write: false,
     external: (id) => !(isAbsolute(id) || /^(\.|@\/|~\/)/.test(id)),
-    tsconfig: defaults.tsconfig,
+    tsconfig: defaults.tsconfig!,
     output: { format: 'esm' },
   })
   const tempConfig = resolve(cwd, 'node_modules/.hypernym/bundler/config.js')
   await write(tempConfig, result.output[0].code)
 
-  const config: Options = (await import(tempConfig)).default
+  const config: BundlerConfig = (await import(tempConfig)).default
 
-  const options: Options = {
+  const options: BundlerConfig = {
     ...defaults,
     ...config,
   }
@@ -45,14 +36,14 @@ export async function loadConfig(
 
 export async function createConfigLoader(args: Args): Promise<ConfigLoader> {
   const cwdir = args.cwd && args.cwd.trim() !== '' ? resolve(args.cwd) : cwd()
-  const tsconfig = await getTSConfigPath(cwdir, args.tsconfig)
+  const tsconfig = args.tsconfig ?? true
 
   const pkgPath = resolve(cwdir, 'package.json')
   const pkgFile = await read(pkgPath).catch(error)
   const { dependencies }: { dependencies: Record<string, string> } =
     JSON.parse(pkgFile)
 
-  const defaults: Options = {
+  const defaults: BundlerConfig = {
     cwd: cwdir,
     tsconfig,
     externals: [...Object.keys(dependencies || {}), ...externals],
