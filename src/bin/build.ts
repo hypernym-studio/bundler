@@ -12,10 +12,16 @@ import {
   formatMs,
   formatBytes,
   error,
-} from '@/utils'
-import { outputPaths } from '@/plugins'
+  omitUndefined,
+} from '#utils'
+import { outputPaths } from '#plugins'
 import type { InputOptions, OutputOptions, ModuleFormat } from 'rolldown'
-import type { Options, BuildEntryStats, BuildStats, BuildLogs } from '@/types'
+import type {
+  BundlerConfig,
+  BuildEntryStats,
+  BuildStats,
+  BuildLogs,
+} from '#types'
 
 function logEntryStats(stats: BuildEntryStats): void {
   const cl = console.log
@@ -49,7 +55,7 @@ function logEntryStats(stats: BuildEntryStats): void {
   }
 }
 
-export async function build(options: Options): Promise<BuildStats> {
+export async function build(config: BundlerConfig): Promise<BuildStats> {
   const {
     cwd: cwdir = cwd(),
     outDir = 'dist',
@@ -59,7 +65,7 @@ export async function build(options: Options): Promise<BuildStats> {
     hooks,
     minify,
     comments,
-  } = options
+  } = config
 
   let start = 0
   const buildStats: BuildStats = {
@@ -69,7 +75,7 @@ export async function build(options: Options): Promise<BuildStats> {
     files: [],
   }
 
-  await hooks?.['build:start']?.(options, buildStats)
+  await hooks?.['build:start']?.(config, buildStats)
 
   if (entries) {
     start = Date.now()
@@ -92,31 +98,32 @@ export async function build(options: Options): Promise<BuildStats> {
         let format: ModuleFormat = entry.format || 'esm'
         if (outputRawPath.endsWith('.cjs')) format = 'cjs'
 
-        const entryInput = {
+        const entryInput = omitUndefined<InputOptions>({
           input: resolve(cwdir, entry.input! || entry.dts!),
-          external: entry.externals || externals!,
+          external: entry.externals || externals,
           plugins: isChunk
             ? entry.plugins
             : entry.plugins || [
                 dtsPlugin({
+                  generator: entry.generator ?? 'oxc',
                   ...entry.dtsPlugin,
-                  emitDtsOnly: true,
+                  dtsOnly: true,
                 }),
               ],
-          checks: { pluginTimings: false },
+          checks: { bundlerTimings: false, pluginTimings: false },
           onLog: (level, log, handler) => {
             if (entry.onLog) entry.onLog(level, log, handler, buildLogs)
             else buildLogs.push({ level, log })
           },
-          resolve: entry.resolve,
           transform: {
-            define: entry.define,
-            inject: entry.inject,
+            define: entry.define ?? {},
+            inject: entry.inject ?? {},
           },
+          resolve: entry.resolve,
           tsconfig: entry.tsconfig || tsconfig,
-        } satisfies InputOptions
+        })
 
-        const entryOutput = {
+        const entryOutput = omitUndefined<OutputOptions>({
           file: isChunk ? outputResolvePath : undefined,
           minify: isChunk
             ? !isUndefined(entry.minify)
@@ -140,13 +147,14 @@ export async function build(options: Options): Promise<BuildStats> {
               annotation: true,
               jsdoc: false,
             },
-        } satisfies OutputOptions
+        })
 
-        const entryOptions = {
+        const entryConfig = {
+          entries,
           ...entryInput,
           ...entryOutput,
-          externals: entryInput.external,
-        }
+          externals: entryInput.external!,
+        } as BundlerConfig
 
         const entryStats: BuildEntryStats = {
           cwd: cwdir,
@@ -157,7 +165,7 @@ export async function build(options: Options): Promise<BuildStats> {
           logs: buildLogs,
         }
 
-        await hooks?.['build:entry:start']?.(entryOptions, entryStats)
+        await hooks?.['build:entry:start']?.(entryConfig, entryStats)
 
         const bundle = await rolldown(entryInput)
         if (isChunk) await bundle.write(entryOutput)
@@ -177,7 +185,7 @@ export async function build(options: Options): Promise<BuildStats> {
 
         logEntryStats(entryStats)
 
-        await hooks?.['build:entry:end']?.(entryOptions, entryStats)
+        await hooks?.['build:entry:end']?.(entryConfig, entryStats)
       }
 
       if (entry.copy) {
@@ -189,10 +197,14 @@ export async function build(options: Options): Promise<BuildStats> {
           })
         const outputResolvePath = resolve(cwdir, outputRawPath)
 
-        await copy(inputResolvePath, outputResolvePath, {
-          recursive: entry.recursive || true,
-          filter: entry.filter,
-        }).catch(error)
+        const copyOptions: Parameters<typeof copy>[2] = {
+          recursive: entry.recursive ?? true,
+        }
+        if (entry.filter) copyOptions.filter = entry.filter
+
+        await copy(inputResolvePath, outputResolvePath, copyOptions).catch(
+          error,
+        )
 
         const stats = await stat(outputResolvePath)
         let totalSize = 0
@@ -249,7 +261,7 @@ export async function build(options: Options): Promise<BuildStats> {
     buildStats.buildTime = Date.now() - start
   }
 
-  await hooks?.['build:end']?.(options, buildStats)
+  await hooks?.['build:end']?.(config, buildStats)
 
   return buildStats
 }
