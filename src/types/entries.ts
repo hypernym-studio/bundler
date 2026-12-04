@@ -207,6 +207,7 @@ export interface EntryChunk extends EntryBase {
   // Mutually exclusive props
   // dts
   dts?: never
+  generator?: never
   dtsPlugin?: never
   // copy
   copy?: never
@@ -250,6 +251,20 @@ export interface EntryDts extends EntryBase {
    * @default undefined
    */
   output?: string
+  /**
+   * The generator used to produce declaration files.
+   *
+   * - `'tsc'` supports the full TypeScript type system.
+   * - `'oxc'` is faster but requires code compatible with
+   *   [`isolatedDeclarations`](https://www.typescriptlang.org/tsconfig/#isolatedDeclarations).
+   * - `'tsgo'` uses the experimental TypeScript Go API.
+   * - `'tsrs'` uses the highly experimental [tsrs](https://github.com/oxc-project/tsrs)
+   *   API, a Rust port of TypeScript Go. Only the latest `tsrs` release is
+   *   supported.
+   *
+   * @default 'oxc'
+   */
+  generator?: DtsOptions['generator']
   /**
    * Specifies options for the `rolldown-plugin-dts` plugin.
    */
@@ -330,6 +345,7 @@ export interface EntryCopy {
   minify?: never
   // dts
   dts?: never
+  generator?: never
   dtsPlugin?: never
   // template
   template?: never
@@ -371,6 +387,7 @@ export interface EntryTemplate {
   minify?: never
   // dts
   dts?: never
+  generator?: never
   dtsPlugin?: never
   // copy
   copy?: never
