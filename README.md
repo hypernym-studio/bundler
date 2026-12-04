@@ -26,7 +26,8 @@
 - Exports Fully Optimized Code
 - Follows Modern Practice
 - Written in TypeScript
-- API Friendly
+- Built-in Type Declarations
+- API-Friendly
 
 ## Quick Start
 
@@ -35,11 +36,13 @@
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   // ...
 })
+
+export { config as default }
 ```
 
 2. Specify the bundle's entry points:
@@ -49,9 +52,9 @@ export default defineConfig({
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     { input: './src/index.ts' },
     { dts: './src/types/index.ts' },
@@ -63,6 +66,8 @@ export default defineConfig({
     // ...
   ],
 })
+
+export { config as default }
 ```
 
 3. Build via commands:
@@ -84,11 +89,13 @@ Configuration file also accepts `.js`, `.mjs`, `.ts`, `.mts` formats.
 ```ts
 // bundler.config.{js,mjs,ts,mts}
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   // ...
 })
+
+export { config as default }
 ```
 
 ### Custom path
@@ -137,15 +144,17 @@ It allows you to manually set all build entries and adjust options for each one 
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     { input: './src/index.ts' }, // outputs './dist/index.js'
     { dts: './src/types.ts' }, // outputs './dist/types.d.ts'
     // ...
   ],
 })
+
+export { config as default }
 ```
 
 ## input
@@ -155,9 +164,9 @@ Automatically transforms `chunks` for production.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     { input: './src/index.ts' }, // outputs './dist/index.js'
     {
@@ -166,24 +175,40 @@ export default defineConfig({
     },
   ],
 })
+
+export { config as default }
 ```
 
 ## dts
 
 Builds TypeScript `declaration` files (`.d.ts`) for production.
 
-```ts
-import { defineConfig } from '@hypernym/bundler'
+Default `dts` generator used to produce declaration files is `oxc`, which generates files extremely fast in just a few milliseconds.
 
-export default defineConfig({
+Available generators are:
+
+- `'tsc'` supports the full TypeScript type system.
+- `'oxc'` is faster but requires code compatible with [`isolatedDeclarations`](https://www.typescriptlang.org/tsconfig/#isolatedDeclarations).
+- `'tsgo'` uses the experimental TypeScript Go API.
+- `'tsrs'` uses the highly experimental [tsrs](https://github.com/oxc-project/tsrs)
+  API, a Rust port of TypeScript Go. Only the latest `tsrs` release is
+  supported.
+
+```ts
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
+
+const config: BundlerConfig = defineConfig({
   entries: [
     { dts: './src/types.ts' }, // outputs './dist/types.d.ts'
     {
       dts: './src/types.ts',
       output: './out/types.d.ts', // outputs './out/types.d.ts'
+      generator: 'tsc', // specifies `tsc` generator
     },
   ],
 })
+
+export { config as default }
 ```
 
 ## copy
@@ -195,9 +220,9 @@ This is especially useful for transferring assets that don't require any transfo
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     {
       // copies a single file
@@ -215,6 +240,8 @@ export default defineConfig({
     },
   ],
 })
+
+export { config as default }
 ```
 
 ## template
@@ -226,10 +253,10 @@ Provides the ability to dynamically inject template content during the build pha
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 import { name, version } from './package.json'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     {
       template: `// Package ${name} v${version} ...`,
@@ -237,6 +264,8 @@ export default defineConfig({
     },
   ],
 })
+
+export { config as default }
 ```
 
 ## outDir
@@ -249,11 +278,13 @@ Specifies the output directory for production bundle.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   outDir: './output',
 })
+
+export { config as default }
 ```
 
 ## externals
@@ -268,17 +299,19 @@ The IDs and regular expressions provided in this option are applied globally acr
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   externals: ['id-1', 'id-2', /regexp/],
 })
+
+export { config as default }
 ```
 
 Alternatively, externals can be defined individually for each entry using the `entry.externals` property.
 
 ```ts
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     {
       input: './src/index.ts',
@@ -303,17 +336,19 @@ Controls code minification for all `chunk` entries.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   minify: true,
 })
+
+export { config as default }
 ```
 
 It can also be set per entry:
 
 ```ts
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     {
       input: './src/index.ts',
@@ -340,11 +375,13 @@ Specifies which comments are preserved in the output.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   comments: true,
 })
+
+export { config as default }
 ```
 
 ## Hooks
@@ -370,15 +407,17 @@ Called at the beginning of bundling.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   hooks: {
     'bundle:start': async (config) => {
       // ...
     },
   },
 })
+
+export { config as default }
 ```
 
 ### build:start
@@ -391,15 +430,17 @@ Called at the beginning of building.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   hooks: {
     'build:start': async (config, stats) => {
       // ...
     },
   },
 })
+
+export { config as default }
 ```
 
 ### build:entry:start
@@ -414,16 +455,18 @@ Provides the ability to customize entry options before they are passed to the ne
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 import { plugin1, plugin2 } from './src/utils/plugins.js'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   hooks: {
     'build:entry:start': async (entry, stats) => {
       // ...
     },
   },
 })
+
+export { config as default }
 ```
 
 ### build:entry:end
@@ -436,15 +479,17 @@ Called on each entry right after the build process is completed.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   hooks: {
     'build:entry:end': async (entry, stats) => {
       // ...
     },
   },
 })
+
+export { config as default }
 ```
 
 ### build:end
@@ -457,15 +502,17 @@ Called right after building is complete.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   hooks: {
     'build:end': async (config, stats) => {
       // ...
     },
   },
 })
+
+export { config as default }
 ```
 
 ### bundle:end
@@ -478,15 +525,17 @@ Called right after bundling is complete.
 ```ts
 // bundler.config.ts
 
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   hooks: {
     'bundle:end': async (config) => {
       // ...
     },
   },
 })
+
+export { config as default }
 ```
 
 ## Utils
@@ -496,9 +545,9 @@ export default defineConfig({
 List of global default patterns for external module identifiers.
 
 ```ts
-import { externals } from '@hypernym/bundler'
+import { defineConfig, externals, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     {
       input: './src/index.ts',
@@ -506,6 +555,8 @@ export default defineConfig({
     },
   ],
 })
+
+export { config as default }
 ```
 
 ## Plugins
