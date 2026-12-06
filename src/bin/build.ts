@@ -120,16 +120,12 @@ export async function build(config: BundlerConfig): Promise<BuildStats> {
             inject: entry.inject ?? {},
           },
           resolve: entry.resolve,
-          tsconfig: entry.tsconfig || tsconfig,
+          tsconfig: entry.tsconfig ?? tsconfig,
         })
 
         const entryOutput = omitUndefined<OutputOptions>({
           file: isChunk ? outputResolvePath : undefined,
-          minify: isChunk
-            ? !isUndefined(entry.minify)
-              ? entry.minify
-              : minify
-            : undefined,
+          minify: isChunk ? (entry.minify ?? minify) : undefined,
           format,
           banner: entry.banner,
           postBanner: entry.postBanner,
@@ -141,8 +137,8 @@ export async function build(config: BundlerConfig): Promise<BuildStats> {
           globals: entry.globals,
           extend: entry.extend,
           plugins: entry.paths ? [outputPaths(entry.paths)] : undefined,
-          comments: entry.comments ||
-            comments || {
+          comments: entry.comments ??
+            comments ?? {
               legal: true,
               annotation: true,
               jsdoc: false,
