@@ -11,6 +11,12 @@
   "homepage": "https://github.com/hypernym-studio/bundler",
   "funding": "https://github.com/sponsors/ivodolenc",
   "type": "module",
+  "imports": {
+    "#*": "./src/*.ts",
+    "#plugins": "./src/plugins/index.ts",
+    "#utils": "./src/utils/index.ts",
+    "#types": "./src/types/index.ts"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -41,12 +47,6 @@
     "esm",
     "dts"
   ],
-  "imports": {
-    "#*": "./src/*.ts",
-    "#plugins": "./src/plugins/index.ts",
-    "#utils": "./src/utils/index.ts",
-    "#types": "./src/types/index.ts"
-  },
   "bin": {
     "hyperbundler": "./dist/bin/index.js"
   },
@@ -70,16 +70,16 @@
     }
   },
   "dependencies": {
-    "@hypernym/args": "^0.3.7",
-    "@hypernym/colors": "^1.0.8",
-    "@hypernym/utils": "^3.4.9",
+    "@hypernym/args": "^0.10.0",
+    "@hypernym/colors": "^2.0.0",
+    "@hypernym/utils": "^4.0.0",
     "rolldown": "^1.4.0",
     "rolldown-plugin-dts": "^0.30.4"
   },
   "devDependencies": {
     "@hypernym/changelog": "^0.10.1",
-    "@hypernym/oxfmt-config": "^0.1.1",
-    "@hypernym/oxlint-config": "^0.1.0",
+    "@hypernym/oxfmt-config": "^0.10.0",
+    "@hypernym/oxlint-config": "^0.10.0",
     "@hypernym/tsconfig": "^3.1.0",
     "@types/node": "^26.6.11",
     "oxfmt": "^0.81.0",

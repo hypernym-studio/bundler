@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@hypernym/args':
-        specifier: ^0.3.7
-        version: 0.3.7
+        specifier: ^0.10.0
+        version: 0.10.0(@types/node@26.6.11)(typescript@7.0.2)
       '@hypernym/colors':
-        specifier: ^1.0.8
-        version: 1.0.8(@types/node@26.6.11)(typescript@7.0.2)
+        specifier: ^2.0.0
+        version: 2.0.0(@types/node@26.6.11)(typescript@7.0.2)
       '@hypernym/utils':
-        specifier: ^3.4.9
-        version: 3.4.9(@types/node@26.6.11)(typescript@7.0.2)
+        specifier: ^4.0.0
+        version: 4.0.0(@types/node@26.6.11)(typescript@7.0.2)
       rolldown:
         specifier: ^1.4.0
         version: 1.4.0
@@ -28,11 +28,11 @@ importers:
         specifier: ^0.10.1
         version: 0.10.1(@types/node@26.6.11)(typescript@7.0.2)
       '@hypernym/oxfmt-config':
-        specifier: ^0.1.1
-        version: 0.1.1(oxfmt@0.81.0)(typescript@7.0.2)
+        specifier: ^0.10.0
+        version: 0.10.0(oxfmt@0.81.0)(typescript@7.0.2)
       '@hypernym/oxlint-config':
-        specifier: ^0.1.0
-        version: 0.1.0(oxlint@1.96.0)(typescript@7.0.2)
+        specifier: ^0.10.0
+        version: 0.10.0(oxlint@1.96.0)(typescript@7.0.2)
       '@hypernym/tsconfig':
         specifier: ^3.1.0
         version: 3.1.0(@types/node@26.6.11)(typescript@7.0.2)
@@ -50,6 +50,17 @@ importers:
         version: 7.0.2
 
 packages:
+
+  '@hypernym/args@0.10.0':
+    resolution: {integrity: sha512-cc+sWMLpyE1L2592UtAvRSBMbYZALrmC3Cid6rF64WUietPFYDASCkIY7pir8/zScuLQRBp32mHiJfhUjDCJjQ==}
+    peerDependencies:
+      '@types/node': '>=24.0.0'
+      typescript: '>=6.0.0'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+      typescript:
+        optional: true
 
   '@hypernym/args@0.3.7':
     resolution: {integrity: sha512-PyX6+VqJ3YJ/jK9MOZahzuUpCUaxym0QdcHn+yNAJinmeoNKclh6AMveuOk/HuiEHOtDP59SY2voEBDiyUhFQA==}
@@ -77,20 +88,31 @@ packages:
       typescript:
         optional: true
 
-  '@hypernym/oxfmt-config@0.1.1':
-    resolution: {integrity: sha512-cDcWM7ExV6rrsVlsBlehnH0UX1+/AgQHcjeY6H/OEcNWGuvAf3qU8Kx4qt5JizQpqTv+oriaVDQKOX3pCkFU1A==}
+  '@hypernym/colors@2.0.0':
+    resolution: {integrity: sha512-hEZQmhkYkrWEXVKlYLxG06b/+PwDjXflFTR+fYHv5nnwq/hdzOBsVDVeZOBQYZLJoAdPqEJwTAZ0/OO9fhqzmg==}
+    peerDependencies:
+      '@types/node': '>=24.0.0'
+      typescript: '>=6.0.0'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+      typescript:
+        optional: true
+
+  '@hypernym/oxfmt-config@0.10.0':
+    resolution: {integrity: sha512-HZj82Sm8iYl+PTgEDUoSmd4rEkVyVD0tKc9q5DS+cid98zKDitlslsIVYtS1oGHDyZCBGvVt9tOixxG+JCDoVw==}
     peerDependencies:
       oxfmt: '>=0.46.0'
-      typescript: '>=5.0.0'
+      typescript: '>=6.0.0'
     peerDependenciesMeta:
       typescript:
         optional: true
 
-  '@hypernym/oxlint-config@0.1.0':
-    resolution: {integrity: sha512-fbxeWp35WdU6GtLU6VThKgmm4MlRvbj2C3AOfEUKq2SKJ6qcYMur9mGD8P/FcuSzHYtXhDnBU75GlZZ6Idrp1g==}
+  '@hypernym/oxlint-config@0.10.0':
+    resolution: {integrity: sha512-jdceRoTKyTuLAGz+4BFbPn4DtqbbJ37DS4PMMZ4VmJz0wkcVT/ULRWU4FclP6kIvPDozY298A/d4hYY4zJ7ehA==}
     peerDependencies:
       oxlint: '>=1.50.0'
-      typescript: '>=5.0.0'
+      typescript: '>=6.0.0'
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -109,6 +131,17 @@ packages:
     peerDependencies:
       '@types/node': '>=20.0.0'
       typescript: '>=5.0.0'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+      typescript:
+        optional: true
+
+  '@hypernym/utils@4.0.0':
+    resolution: {integrity: sha512-vlpMohKGLLcVzeyTgpmoCJR/R/5eRAHcIIR2EDFxxmR/swtOUPOLOQkzrfGWoYVGuo9cieVA3p6VXhn9s/tpsQ==}
+    peerDependencies:
+      '@types/node': '>=24.0.0'
+      typescript: '>=6.0.0'
     peerDependenciesMeta:
       '@types/node':
         optional: true
@@ -718,6 +751,11 @@ packages:
 
 snapshots:
 
+  '@hypernym/args@0.10.0(@types/node@26.6.11)(typescript@7.0.2)':
+    optionalDependencies:
+      '@types/node': 26.6.11
+      typescript: 7.0.2
+
   '@hypernym/args@0.3.7': {}
 
   '@hypernym/changelog@0.10.1(@types/node@26.6.11)(typescript@7.0.2)':
@@ -734,13 +772,18 @@ snapshots:
       '@types/node': 26.6.11
       typescript: 7.0.2
 
-  '@hypernym/oxfmt-config@0.1.1(oxfmt@0.81.0)(typescript@7.0.2)':
+  '@hypernym/colors@2.0.0(@types/node@26.6.11)(typescript@7.0.2)':
+    optionalDependencies:
+      '@types/node': 26.6.11
+      typescript: 7.0.2
+
+  '@hypernym/oxfmt-config@0.10.0(oxfmt@0.81.0)(typescript@7.0.2)':
     dependencies:
       oxfmt: 0.81.0
     optionalDependencies:
       typescript: 7.0.2
 
-  '@hypernym/oxlint-config@0.1.0(oxlint@1.96.0)(typescript@7.0.2)':
+  '@hypernym/oxlint-config@0.10.0(oxlint@1.96.0)(typescript@7.0.2)':
     dependencies:
       oxlint: 1.96.0
     optionalDependencies:
@@ -753,6 +796,11 @@ snapshots:
       '@types/node': 26.6.11
 
   '@hypernym/utils@3.4.9(@types/node@26.6.11)(typescript@7.0.2)':
+    optionalDependencies:
+      '@types/node': 26.6.11
+      typescript: 7.0.2
+
+  '@hypernym/utils@4.0.0(@types/node@26.6.11)(typescript@7.0.2)':
     optionalDependencies:
       '@types/node': 26.6.11
       typescript: 7.0.2
