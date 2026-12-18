@@ -13,15 +13,15 @@ import {
   formatBytes,
   error,
   omitUndefined,
-} from '#utils'
-import { outputPaths } from '#plugins'
+} from '#utils/index.ts'
+import { outputPaths } from '#plugins/index.ts'
 import type { InputOptions, OutputOptions, ModuleFormat } from 'rolldown'
 import type {
   BundlerConfig,
   BuildEntryStats,
   BuildStats,
   BuildLogs,
-} from '#types'
+} from '#types/index.ts'
 
 function logEntryStats(stats: BuildEntryStats): void {
   const cl = console.log

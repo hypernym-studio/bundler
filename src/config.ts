@@ -1,4 +1,4 @@
-import type { BundlerConfig } from '#types/options'
+import type { BundlerConfig } from '#types/options.ts'
 
 /**
  * List of global default patterns for external module identifiers.

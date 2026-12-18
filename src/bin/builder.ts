@@ -1,8 +1,8 @@
 import { dim } from '@hypernym/colors'
-import { logger, formatMs, formatBytes, error } from '#utils'
+import { logger, formatMs, formatBytes, error } from '#utils/index.ts'
 import { version } from './meta.ts'
 import { build } from './build.ts'
-import type { ConfigLoader } from '#types'
+import type { ConfigLoader } from '#types/index.ts'
 
 export async function createBuilder(config: ConfigLoader): Promise<void> {
   const { options, path: configPath } = config

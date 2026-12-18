@@ -1,2 +1,2 @@
-export * from '#config'
-export * from '#bin/build'
+export * from '#config.ts'
+export * from '#bin/build.ts'

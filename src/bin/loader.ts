@@ -3,10 +3,10 @@ import { resolve, isAbsolute } from 'node:path'
 import { exists, write, read } from '@hypernym/utils/fs'
 import { cyan } from '@hypernym/colors'
 import { build } from 'rolldown'
-import { externals } from '#config'
-import { logger, error } from '#utils'
-import type { ConfigLoader, BundlerConfig } from '#types'
-import type { Args } from '#types/args'
+import { externals } from '#config.ts'
+import { logger, error } from '#utils/index.ts'
+import type { ConfigLoader, BundlerConfig } from '#types/index.ts'
+import type { Args } from '#types/args.ts'
 
 export async function loadConfig(
   filePath: string,

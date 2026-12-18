@@ -1,7 +1,7 @@
 import { defineConfig, externals } from './src/config.ts'
 import { replacePlugin } from './src/plugins/index.ts'
 import pkg from './package.json' with { type: 'json' }
-import type { BundlerConfig } from '#types/options'
+import type { BundlerConfig } from '#types/options.ts'
 
 const config: BundlerConfig = defineConfig({
   entries: [

@@ -69,4 +69,4 @@ export interface BuildEntryOptions
   output?: string
 }
 
-export * from '#/bin/build'
+export * from '#/bin/build.ts'
