@@ -12,10 +12,7 @@
   "funding": "https://github.com/sponsors/ivodolenc",
   "type": "module",
   "imports": {
-    "#*": "./src/*.ts",
-    "#plugins": "./src/plugins/index.ts",
-    "#utils": "./src/utils/index.ts",
-    "#types": "./src/types/index.ts"
+    "#*": "./src/*"
   },
   "exports": {
     ".": {
@@ -73,17 +70,17 @@
     "@hypernym/args": "^0.10.0",
     "@hypernym/colors": "^2.0.0",
     "@hypernym/utils": "^4.0.0",
-    "rolldown": "^1.4.0",
-    "rolldown-plugin-dts": "^0.30.4"
+    "rolldown": "^1.5.1",
+    "rolldown-plugin-dts": "^0.31.2"
   },
   "devDependencies": {
     "@hypernym/changelog": "^0.10.1",
     "@hypernym/oxfmt-config": "^0.10.0",
     "@hypernym/oxlint-config": "^0.10.0",
     "@hypernym/tsconfig": "^3.1.0",
-    "@types/node": "^26.6.11",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
-    "typescript": "^7.0.2"
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.1.2"
   }
 }
