@@ -1,6 +1,6 @@
 {
   "name": "@hypernym/bundler",
-  "version": "0.40.1",
+  "version": "0.40.2",
   "author": "Ivo Dolenc",
   "description": "ESM & TS module bundler.",
   "license": "MIT",
